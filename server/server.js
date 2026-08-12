@@ -21,7 +21,7 @@ const CampusEvent = mongoose.model("CampusEvent", {
   registration_status: String,
 });
 
-// CREATE
+
 app.post("/campusevent", async (req, res) => {
   try {
     const campusEvent = new CampusEvent(req.body);
@@ -33,7 +33,6 @@ app.post("/campusevent", async (req, res) => {
   }
 });
 
-// READ
 app.get("/campusevent", async (req, res) => {
   try {
     const campusEvents = await CampusEvent.find();
@@ -43,7 +42,7 @@ app.get("/campusevent", async (req, res) => {
   }
 });
 
-// UPDATE
+
 app.put("/campusevent/:id", async (req, res) => {
   try {
     const campusEvent = await CampusEvent.findByIdAndUpdate(
@@ -58,7 +57,7 @@ app.put("/campusevent/:id", async (req, res) => {
   }
 });
 
-// DELETE
+
 app.delete("/campusevent/:id", async (req, res) => {
   try {
     await CampusEvent.findByIdAndDelete(req.params.id);
